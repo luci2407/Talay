@@ -14,13 +14,13 @@
 
 <header class="nav">
   <div class="nav-inner">
-    <a href="#" class="logo-mark" id="site-logo" aria-label="Talay - inicio">
-      <img src="pic/logo.png" alt="Talay" id="nav-logo-img">
+    <a href="../index.html" class="logo-mark" id="site-logo" aria-label="Talay - inicio">
+      <img src="../pic/logo.png" alt="Talay" id="nav-logo-img">
     </a>
     <nav class="nav-links">
-      <a href="html/sobre-nosotros.html">Sobre nosotros</a>
-      <a href="html/blog.html">Blog</a>
-      <a href="html/contacto.html">Contacto</a>
+      <a href="sobre-nosotros.html">Sobre nosotros</a>
+      <a href="blog.html">Blog</a>
+      <a href="contacto.html">Contacto</a>
     </nav>
     <form class="nav-search" id="nav-search-form" role="search">
       <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -29,10 +29,32 @@
       </svg>
       <input type="search" name="q" placeholder="Buscar en Talay..." aria-label="Buscar productos">
     </form>
+    <!-- Botón hamburguesa: visible solo en celular, abre el menú desplegable -->
     <button class="nav-toggle" type="button" id="btn-menu" aria-label="Abrir menú" aria-expanded="false">
-      ...
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
     </button>
   </div>
+
+  <!-- Resumen del pedido: se muestra/oculta al hacer clic en el carrito (icono o menú móvil) -->
+  <div class="cart-panel" id="cart-panel">
+    <h4>Tu pedido</h4>
+    <p class="cart-empty" id="cart-empty">Aún no has agregado productos.</p>
+    <ul class="cart-items" id="cart-items"></ul>
+    <div class="cart-total-row" id="cart-total-row">
+      <span>Total</span>
+      <span id="cart-total">$0 MXN</span>
+    </div>
+    <button class="btn-pay" type="button" id="btn-pagar">Pagar ya</button>
+  </div>
+
+  <!-- Menú desplegable para celular -->
+  <nav class="mobile-menu" id="mobile-menu">
+    <a href="sobre-nosotros.html">Sobre nosotros</a>
+    <a href="blog.html">Blog</a>
+    <a href="contacto.html">Contacto</a>
+  </nav>
 </header>
 
 <section class="hero">
