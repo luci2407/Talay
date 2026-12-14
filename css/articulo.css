@@ -43,10 +43,11 @@
   .nav-links a{opacity:0.8; transition:opacity .2s;}
   .nav-links a:hover{opacity:1;}
 
+  /* El buscador ocupa todo el espacio libre hasta el borde derecho */
   .nav-search{
     display:flex; align-items:center; gap:8px;
     background:rgba(8,13,10,0.05); border:1px solid rgba(8,13,10,0.1);
-    border-radius:100px; padding:9px 16px; flex:1; max-width:280px;
+    border-radius:100px; padding:9px 16px; flex:1; max-width:none; margin-left:24px;
     transition:border-color .2s ease, background .2s ease;
   }
   .nav-search:focus-within{border-color:var(--blue); background:var(--bg);}
@@ -56,47 +57,6 @@
     font-size:0.88rem; color:var(--ink); width:100%;
   }
   .nav-search input::placeholder{color:rgba(8,13,10,0.45);}
-
-  .nav-icons{display:flex; align-items:center; gap:10px;}
-  .icon-btn{
-    position:relative; width:42px; height:42px; border-radius:50%; border:1px solid rgba(8,13,10,0.12);
-    background:transparent; color:var(--ink); display:flex; align-items:center; justify-content:center;
-    cursor:pointer; transition:background .2s ease, transform .2s ease; flex-shrink:0;
-  }
-  .icon-btn svg{width:20px; height:20px;}
-  .icon-btn:hover{background:rgba(8,13,10,0.06); transform:translateY(-2px);}
-  .cart-count{
-    position:absolute; top:-4px; right:-4px; min-width:18px; height:18px; padding:0 4px;
-    border-radius:100px; background:var(--blue-deep); color:var(--bg);
-    font-size:0.68rem; font-weight:700; display:flex; align-items:center; justify-content:center;
-  }
-
-  .cart-panel{
-    display:none; position:fixed; top:76px; right:24px; width:300px; max-width:calc(100vw - 32px);
-    background:var(--bg); border-radius:18px; padding:20px;
-    box-shadow:0 20px 44px -16px rgba(30,51,88,0.35); border:1px solid rgba(8,13,10,0.06);
-    z-index:60;
-  }
-  .cart-panel.open{display:block;}
-  .cart-panel h4{font-size:0.95rem; font-weight:700; margin-bottom:12px;}
-  .cart-items{list-style:none; display:flex; flex-direction:column; gap:10px; max-height:220px; overflow-y:auto;}
-  .cart-items li{
-    display:flex; justify-content:space-between; gap:10px; font-size:0.85rem;
-    padding-bottom:10px; border-bottom:1px solid rgba(8,13,10,0.07);
-  }
-  .cart-items li .qty{color:rgba(8,13,10,0.5); font-weight:600;}
-  .cart-empty{font-size:0.85rem; color:rgba(8,13,10,0.55);}
-  .cart-total-row{
-    display:flex; justify-content:space-between; align-items:center;
-    font-weight:700; font-size:0.95rem; margin-top:14px; padding-top:14px;
-    border-top:1px solid rgba(8,13,10,0.08);
-  }
-  .btn-pay{
-    width:100%; margin-top:16px; background:var(--ink); color:var(--bg); font-weight:700;
-    padding:13px; border-radius:100px; border:none; cursor:pointer; font-size:0.92rem;
-    font-family:inherit; transition:background .2s ease, transform .2s ease;
-  }
-  .btn-pay:hover{background:var(--blue-deep); transform:translateY(-1px);}
 
   .nav-toggle{
     display:none; width:42px; height:42px; border-radius:50%; border:1px solid rgba(8,13,10,0.12);
@@ -134,10 +94,17 @@
   }
 
   .article-section{background:var(--bg); padding:54px 0 96px;}
+  .article-figure{margin-bottom:40px;}
   .article-cover{
-    width:100%; aspect-ratio:16/8; object-fit:cover; border-radius:22px; margin-bottom:40px;
+    width:100%; aspect-ratio:16/8; object-fit:cover; border-radius:22px;
     background:var(--sky);
   }
+  .article-cover-credit{
+    margin-top:10px; font-size:0.8rem; line-height:1.5;
+    color:rgba(8,13,10,0.55); text-align:right; font-style:italic;
+  }
+  .article-cover-credit a{text-decoration:underline;}
+  .article-cover-credit a:hover{color:var(--blue-deep);}
   .article-body{
     max-width:760px; margin:0 auto; font-size:1.02rem; line-height:1.85; color:rgba(8,13,10,0.82);
     white-space:pre-line;
@@ -176,7 +143,6 @@
   @media (max-width: 920px){
     .nav-links{display:none;}
     .nav-search{display:none;}
-    .nav-icons{display:none;}
     .nav-toggle{display:flex;}
     .nav-inner{justify-content:space-between;}
     .footer-grid{grid-template-columns:repeat(2, 1fr);}
@@ -184,7 +150,6 @@
   }
   @media (max-width: 480px){
     .wrap{padding:0 20px;}
-    .cart-panel{right:16px; left:16px; width:auto; max-width:none;}
     .article-cover{aspect-ratio:4/3;}
   }
 

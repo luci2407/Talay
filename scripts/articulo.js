@@ -138,7 +138,9 @@ document.addEventListener('DOMContentLoaded', function () {
   var dateEl = document.getElementById('art-date');
   var titleEl = document.getElementById('art-title');
   var authorEl = document.getElementById('art-author');
+  var figureEl = document.getElementById('art-figure');
   var coverEl = document.getElementById('art-cover');
+  var creditEl = document.getElementById('art-cover-credit');
   var bodyEl = document.getElementById('art-body');
   var notFoundEl = document.getElementById('art-not-found');
 
@@ -146,6 +148,37 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!path) return '';
     if (/^https?:\/\//i.test(path)) return path;
     return '../' + path;
+  }
+
+  // Fuente de la foto: acepta texto ("Reuters") o un enlace (se muestra como link)
+  function renderCredit(raw) {
+    if (!creditEl) return;
+    var credit = (raw || '').trim();
+    if (!credit) {
+      creditEl.style.display = 'none';
+      return;
+    }
+
+    creditEl.textContent = '';
+    creditEl.appendChild(document.createTextNode('Fuente: '));
+
+    var isUrl = /^https?:\/\//i.test(credit);
+    var host = '';
+    if (isUrl) {
+      try { host = new URL(credit).hostname.replace(/^www\./, ''); } catch (e) { isUrl = false; }
+    }
+
+    if (isUrl) {
+      var a = document.createElement('a');
+      a.href = credit;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = host;
+      creditEl.appendChild(a);
+    } else {
+      creditEl.appendChild(document.createTextNode(credit));
+    }
+    creditEl.style.display = 'block';
   }
 
   function renderArticle() {
@@ -178,7 +211,8 @@ document.addEventListener('DOMContentLoaded', function () {
     if (article.cover_image && coverEl) {
       coverEl.src = resolveCoverSrc(article.cover_image);
       coverEl.alt = article.title;
-      coverEl.style.display = 'block';
+      if (figureEl) figureEl.style.display = 'block';
+      renderCredit(article.cover_credit);
     }
 
     if (bodyEl) bodyEl.textContent = article.content || '';

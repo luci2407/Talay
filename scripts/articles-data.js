@@ -1,12 +1,3 @@
-// ============================================================
-// Talay — Datos del blog / artículos (desde Supabase)
-// ============================================================
-// Mismo patrón que reviews-data.js y products-data.js:
-// window.TALAY_ARTICLES empieza vacío, se llena con los artículos
-// publicados (creados desde el panel de administrador) y al
-// terminar se dispara "talay:articles-ready".
-// ============================================================
-
 window.TALAY_ARTICLES = [];
 
 (async function loadArticles() {
@@ -16,7 +7,7 @@ window.TALAY_ARTICLES = [];
 
     var result = await client
       .from('articles')
-      .select('id, slug, title, excerpt, content, cover_image, author, created_at')
+      .select('id, slug, title, excerpt, content, cover_image, cover_credit, author, created_at')
       .eq('published', true)
       .order('created_at', { ascending: false });
 

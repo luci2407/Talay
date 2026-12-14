@@ -275,7 +275,7 @@
     </div>
   </section>
 
-  <!-- ============ BLOG ============ -->
+   <!-- ============ BLOG ============ -->
   <section class="admin-panel" id="panel-blog">
     <div class="admin-grid">
       <div class="admin-card">
@@ -301,6 +301,10 @@
             <input type="hidden" id="art-cover-current" value="">
           </div>
           <div class="field">
+            <label for="art-cover-credit">Fuente de la foto (opcional — texto o enlace, ej. "Reuters" o "https://...")</label>
+            <input type="text" id="art-cover-credit" placeholder="Ej. Foto: Reuters">
+          </div>
+          <div class="field">
             <label for="art-excerpt">Extracto (resumen corto que aparece en la lista del blog)</label>
             <textarea id="art-excerpt" rows="2"></textarea>
           </div>
@@ -321,6 +325,13 @@
           <p class="form-message" id="art-message"></p>
         </form>
       </div>
+
+      <div class="admin-card">
+        <h2>Artículos</h2>
+        <ul class="admin-list" id="art-list"></ul>
+      </div>
+    </div>
+  </section>
 
       <div class="admin-card">
         <h2>Artículos</h2>
